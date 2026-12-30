@@ -1,0 +1,18 @@
+services:
+  ottertrove:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ottertrove:0.1.0-beta1
+    ports:
+      - "127.0.0.1:8765:8765"
+      # Enable remote access in the container for published ports. Keep API key verification on.
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - ottertrove-state:/var/lib/ottertrove
+      # Replace with host media paths and align uid/gid if necessary.
+      - ./media:/media
+    restart: unless-stopped
+    stop_grace_period: 180s
+volumes:
+  ottertrove-state:

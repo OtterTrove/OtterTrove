@@ -1,0 +1,4445 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ottertrove-engine",
+    "description": "",
+    "license": {
+      "name": "GPL-3.0-only",
+      "identifier": "GPL-3.0-only"
+    },
+    "version": "0.1.0-beta1"
+  },
+  "paths": {
+    "/api/v1/external-access": {
+      "get": {
+        "tags": [
+          "external::access"
+        ],
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "external::access"
+        ],
+        "operationId": "save",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "端口冲突或版本过期"
+          }
+        }
+      }
+    },
+    "/api/v1/external-access/keys": {
+      "post": {
+        "tags": [
+          "external::access"
+        ],
+        "operationId": "create_key",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateKey"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedKey"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/external-access/keys/{id}": {
+      "delete": {
+        "tags": [
+          "external::access"
+        ],
+        "operationId": "revoke_key",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [],
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "tags": [],
+        "operationId": "jobs",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "plan_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageJobs"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [],
+        "operationId": "create_job",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "job_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{id}/cancel": {
+      "post": {
+        "tags": [],
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{id}/retry": {
+      "post": {
+        "tags": [],
+        "operationId": "retry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/library-filter-values": {
+      "get": {
+        "tags": [
+          "crate::library_index"
+        ],
+        "operationId": "filter_values",
+        "parameters": [
+          {
+            "name": "field",
+            "in": "query",
+            "description": "actor, studio, director, publisher, set, genre or tag. Chinese names are also accepted.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Optional substring to match, up to 512 characters. Omit it to list common values.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "description": "Optional ID to limit suggestions to one media library.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Up to eight distinct indexed values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported field or invalid search term"
+          }
+        }
+      }
+    },
+    "/api/v1/library-movies": {
+      "get": {
+        "tags": [
+          "crate::library_index"
+        ],
+        "operationId": "movies",
+        "parameters": [
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter_expr",
+            "in": "query",
+            "description": "Boolean expression over indexed NFO fields (max 512 characters), combined with library_id and q. Supports AND/OR/NOT (且/或/非), grouping, and release dates at YYYY, YYYY-MM or YYYY-MM-DD precision.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoviePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter expression or pagination parameters"
+          }
+        }
+      }
+    },
+    "/api/v1/library-movies/{id}": {
+      "get": {
+        "tags": [
+          "crate::library_index"
+        ],
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovieDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/library-movies/{id}/nfo": {
+      "get": {
+        "tags": [
+          "crate::nfo_mappings::edit"
+        ],
+        "operationId": "get_library_nfo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "crate::nfo_mappings::edit"
+        ],
+        "operationId": "patch_library_nfo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NfoPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "文件已变化"
+          }
+        }
+      }
+    },
+    "/api/v1/library-movies/{id}/poster": {
+      "get": {
+        "tags": [
+          "crate::library_index"
+        ],
+        "operationId": "poster",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "本地海报"
+          }
+        }
+      }
+    },
+    "/api/v1/library-movies/{id}/videos/{file}": {
+      "get": {
+        "tags": [
+          "crate::library_index"
+        ],
+        "operationId": "video",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media": {
+      "get": {
+        "tags": [],
+        "operationId": "media",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "description": "not_scraped, scraped, or in_library",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageMedia"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media-libraries": {
+      "get": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "libraries",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MediaLibrary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "add_library",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaLibrary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media-libraries/{id}": {
+      "put": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "edit_library",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaLibrary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "remove_library",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoveLibrary"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/media-libraries/{id}/default": {
+      "put": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "set_default",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/media/queue/remove": {
+      "post": {
+        "tags": [
+          "media_queue"
+        ],
+        "summary": "Remove entries from file organization without deleting files, reviews or job history.",
+        "operationId": "remove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueueRemoval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueRemovalResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "media_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}/files": {
+      "put": {
+        "tags": [],
+        "operationId": "repair_group",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRepair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Media"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}/history": {
+      "get": {
+        "tags": [],
+        "operationId": "media_history",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}/plans": {
+      "post": {
+        "tags": [],
+        "operationId": "create_plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}/review": {
+      "put": {
+        "tags": [],
+        "operationId": "review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Media"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/media/{id}/translation": {
+      "put": {
+        "tags": [],
+        "operationId": "review_translation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslationReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nfo-mappings/previews": {
+      "post": {
+        "tags": [
+          "crate::nfo_mappings::batch"
+        ],
+        "operationId": "preview_nfo_mappings",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NfoSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nfo-mappings/previews/{id}": {
+      "get": {
+        "tags": [
+          "crate::nfo_mappings::batch"
+        ],
+        "operationId": "nfo_mapping_report",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rule",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nfo-mappings/previews/{id}/apply": {
+      "post": {
+        "tags": [
+          "crate::nfo_mappings::batch"
+        ],
+        "operationId": "apply_nfo_mappings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nfo-mappings/test": {
+      "post": {
+        "tags": [
+          "crate::nfo_mappings"
+        ],
+        "operationId": "test_nfo_mappings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NfoTest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plans/{id}": {
+      "get": {
+        "tags": [],
+        "operationId": "get_plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plans/{id}/abandon": {
+      "post": {
+        "tags": [],
+        "operationId": "abandon_plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plans/{id}/confirm": {
+      "post": {
+        "tags": [],
+        "operationId": "confirm_plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plans/{id}/journal": {
+      "get": {
+        "tags": [],
+        "operationId": "plan_journal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/playground": {
+      "post": {
+        "tags": [
+          "crate::playground"
+        ],
+        "operationId": "preview",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "每行一个 JSON 事件，包含文件与后缀识别、来源进度、元数据、整理输出和封面预览",
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "文件名输入无效"
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [],
+        "operationId": "settings",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionedSettings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [],
+        "operationId": "save_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionedSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionedSettings"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "自定义 CA 文件无效"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/suffix-preview": {
+      "post": {
+        "tags": [],
+        "operationId": "preview_suffix",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuffixPreviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuffixPreview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/test-proxy": {
+      "post": {
+        "tags": [],
+        "operationId": "test_proxy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProxyTest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProxyTestResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "代理地址无效"
+          }
+        }
+      }
+    },
+    "/api/v1/settings/translation-credential/{engine}": {
+      "get": {
+        "tags": [],
+        "operationId": "translation_credential_status",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationCredentialStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [],
+        "operationId": "save_translation_credential",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslationCredentialInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationCredentialStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [],
+        "operationId": "clear_translation_credential",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationCredentialStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources": {
+      "get": {
+        "tags": [],
+        "operationId": "sources",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{id}/credentials": {
+      "put": {
+        "tags": [],
+        "operationId": "save_credentials",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::source_login"
+        ],
+        "operationId": "clear",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{id}/login": {
+      "post": {
+        "tags": [
+          "crate::source_login"
+        ],
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::source_login"
+        ],
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/updates/check": {
+      "post": {
+        "tags": [
+          "updates"
+        ],
+        "operationId": "check_update",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateCheck"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "GitHub 发布记录不可用"
+          },
+          "504": {
+            "description": "查询超时"
+          }
+        }
+      }
+    },
+    "/api/v1/work-directories": {
+      "get": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "works",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WorkDirectory"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "add_work",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkDirectory"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/work-directories/{id}": {
+      "put": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "edit_work",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkDirectory"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "crate::workflow"
+        ],
+        "operationId": "remove_work",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/workbench": {
+      "get": {
+        "tags": [],
+        "operationId": "workbench",
+        "parameters": [
+          {
+            "name": "library_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "description": "queue returns queued/running counts and live measurements for active jobs in the unfiltered workbench",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Accepted": {
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string"
+          }
+        }
+      },
+      "AssetCandidate": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "Change": {
+        "type": "object",
+        "required": [
+          "config",
+          "revision"
+        ],
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/Config"
+          },
+          "confirm_insecure": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Condition": {
+        "type": "object",
+        "required": [
+          "field",
+          "value"
+        ],
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/RuleField"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Config": {
+        "type": "object",
+        "required": [
+          "http",
+          "mcp",
+          "remote",
+          "port",
+          "require_key",
+          "require_local_key"
+        ],
+        "properties": {
+          "http": {
+            "type": "boolean"
+          },
+          "mcp": {
+            "type": "boolean"
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "remote": {
+            "type": "boolean"
+          },
+          "require_key": {
+            "type": "boolean"
+          },
+          "require_local_key": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateKey": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatedKey": {
+        "type": "object",
+        "required": [
+          "key",
+          "info"
+        ],
+        "properties": {
+          "info": {
+            "$ref": "#/components/schemas/KeyInfo"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "Credentials": {
+        "type": "object",
+        "required": [
+          "cookies"
+        ],
+        "properties": {
+          "cookies": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Destination": {
+        "type": "object",
+        "required": [
+          "root",
+          "directory",
+          "matched"
+        ],
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "library_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matched": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            }
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "root": {
+            "type": "string"
+          },
+          "rule_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryInput": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "data",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "data": {
+            "type": "object"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          }
+        }
+      },
+      "FileAssignment": {
+        "type": "object",
+        "required": [
+          "file_id"
+        ],
+        "properties": {
+          "disc": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "file_id": {
+            "type": "string"
+          },
+          "group": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Group 0 preserves the existing UUID. Null excludes a file without deleting it.",
+            "minimum": 0
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "GroupRepair": {
+        "type": "object",
+        "required": [
+          "revision",
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileAssignment"
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Identification": {
+        "type": "object",
+        "properties": {
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "canonical": {
+            "type": "string",
+            "default": ""
+          },
+          "cids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "dvd_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/IdentifierKind"
+              }
+            ],
+            "default": "unknown"
+          },
+          "manual_locked": {
+            "type": "boolean",
+            "default": false
+          },
+          "raw": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "additionalProperties": false
+      },
+      "IdentifierKind": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "fc2",
+          "cid",
+          "getchu",
+          "gyutto",
+          "unknown"
+        ]
+      },
+      "InputFile": {
+        "type": "object",
+        "required": [
+          "path",
+          "size",
+          "modified"
+        ],
+        "properties": {
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modified": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "Job": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "payload",
+          "config_revision",
+          "attempt",
+          "cancel_requested",
+          "result",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          },
+          "config_revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "result": {
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          },
+          "target_names": {
+            "type": "object",
+            "description": "Read-only names keyed by payload ID. Lists sample the first two batch items.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "JobDetail": {
+        "type": "object",
+        "required": [
+          "job",
+          "steps"
+        ],
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/Job"
+          },
+          "steps": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "JobRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "library_id",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "scan"
+                ]
+              },
+              "library_id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "media_ids",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "scrape"
+                ]
+              },
+              "media_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "plan_id",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "organize"
+                ]
+              },
+              "plan_id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "plan_id",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "reset_organize"
+                ]
+              },
+              "plan_id": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "source",
+              "identifier",
+              "kind"
+            ],
+            "properties": {
+              "identifier": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "probe"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "media_library_id",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "index_library"
+                ]
+              },
+              "media_library_id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "selection",
+              "mode",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "rescrape_library"
+                ]
+              },
+              "mode": {
+                "$ref": "#/components/schemas/RescrapeMode"
+              },
+              "selection": {
+                "$ref": "#/components/schemas/MovieSelection"
+              }
+            }
+          }
+        ]
+      },
+      "KeyInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string"
+          },
+          "last_used_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "LibraryMovie": {
+        "type": "object",
+        "required": [
+          "id",
+          "library_id",
+          "library_name",
+          "title",
+          "original_title",
+          "identifier",
+          "video_count",
+          "has_poster",
+          "poster_revision",
+          "age_restricted"
+        ],
+        "properties": {
+          "age_restricted": {
+            "type": "boolean"
+          },
+          "has_poster": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "library_id": {
+            "type": "string"
+          },
+          "library_name": {
+            "type": "string"
+          },
+          "original_title": {
+            "type": "string"
+          },
+          "poster_revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string"
+          },
+          "video_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "year": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "LibraryVideo": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "size",
+          "format"
+        ],
+        "properties": {
+          "disc": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "format": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "MatchMode": {
+        "type": "string",
+        "enum": [
+          "all",
+          "any"
+        ]
+      },
+      "Media": {
+        "type": "object",
+        "required": [
+          "id",
+          "library_id",
+          "identifier",
+          "metadata",
+          "reviewed",
+          "review_provenance",
+          "origins",
+          "revision",
+          "organized",
+          "identification",
+          "grouping_state"
+        ],
+        "properties": {
+          "grouping_state": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "identification": {
+            "$ref": "#/components/schemas/Identification"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "library_id": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "organized": {
+            "type": "boolean"
+          },
+          "origins": {
+            "type": "object"
+          },
+          "review_provenance": {
+            "type": "object"
+          },
+          "reviewed": {
+            "type": "object"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MediaDetail": {
+        "type": "object",
+        "required": [
+          "media",
+          "files",
+          "sources",
+          "plans"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaFile"
+            }
+          },
+          "media": {
+            "$ref": "#/components/schemas/Media"
+          },
+          "plans": {
+            "type": "array",
+            "items": {}
+          },
+          "sources": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "MediaFile": {
+        "type": "object",
+        "required": [
+          "id",
+          "media_id",
+          "path",
+          "size",
+          "modified",
+          "kind",
+          "presence",
+          "grouping_locked"
+        ],
+        "properties": {
+          "disc": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "grouping_locked": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_id": {
+            "type": "string"
+          },
+          "modified": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "presence": {
+            "type": "string"
+          },
+          "raw_suffix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "source_stem": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MediaItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Media"
+          },
+          {
+            "type": "object",
+            "required": [
+              "file_count",
+              "phase",
+              "stage",
+              "activity"
+            ],
+            "properties": {
+              "activity": {
+                "type": "string"
+              },
+              "activity_job_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activity_plan_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file_count": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "MediaLibrary": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "path",
+          "is_default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "index_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "last_indexed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "MovieDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/LibraryMovie"
+          },
+          {
+            "type": "object",
+            "required": [
+              "directory",
+              "metadata",
+              "files"
+            ],
+            "properties": {
+              "directory": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LibraryVideo"
+                }
+              },
+              "index_error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "nfo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nfo_error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "MoviePage": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryMovie"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MovieSelection": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "movie_ids",
+              "type"
+            ],
+            "properties": {
+              "movie_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "movies"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "q",
+              "count",
+              "type"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "excluded_movie_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "filter_expr": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Optional expression with the same NFO fields and date precision as the library-movies query."
+              },
+              "library_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "q": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "filter"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "NfoAction": {
+        "type": "string",
+        "enum": [
+          "replace",
+          "remove"
+        ]
+      },
+      "NfoPatch": {
+        "type": "object",
+        "required": [
+          "directory",
+          "primary",
+          "digests",
+          "fields",
+          "revision"
+        ],
+        "properties": {
+          "digests": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "directory": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object"
+          },
+          "origins": {},
+          "primary": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NfoRule"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "NfoRule": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "scope",
+          "action",
+          "target",
+          "enabled"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/NfoAction"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/NfoScope"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NfoScope": {
+        "type": "string",
+        "enum": [
+          "both",
+          "genre",
+          "tag"
+        ]
+      },
+      "NfoSelection": {
+        "type": "object",
+        "properties": {
+          "library_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "selection": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MovieSelection"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "NfoTest": {
+        "type": "object",
+        "required": [
+          "rules",
+          "source"
+        ],
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NfoRule"
+            }
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "Operation": {
+        "type": "object",
+        "required": [
+          "target",
+          "kind",
+          "size"
+        ],
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetCandidate"
+            }
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "modified": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OutputRule": {
+        "type": "object",
+        "required": [
+          "name",
+          "enabled",
+          "mode",
+          "conditions",
+          "path"
+        ],
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/MatchMode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OutputSettings": {
+        "type": "object",
+        "properties": {
+          "art_required": {
+            "type": "boolean",
+            "default": false
+          },
+          "custom_genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "custom_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "defaults": {
+            "type": "object",
+            "default": {
+              "actress": "未知演员",
+              "director": "未知导演",
+              "producer": "未知片商",
+              "publisher": "未知发行商",
+              "serial": "未知系列",
+              "title": "未知标题"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "emby_extra_fanart": {
+            "type": "boolean",
+            "default": false
+          },
+          "fanart": {
+            "type": "string",
+            "default": "fanart"
+          },
+          "identifier_in_title": {
+            "type": "boolean",
+            "default": false
+          },
+          "max_actors": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 0
+          },
+          "max_path_bytes": {
+            "type": "integer",
+            "default": 1024,
+            "minimum": 0
+          },
+          "max_path_characters": {
+            "type": "integer",
+            "default": 240,
+            "minimum": 0
+          },
+          "multipart_nfo": {
+            "type": "boolean",
+            "default": false
+          },
+          "multipart_poster": {
+            "type": "boolean",
+            "default": false
+          },
+          "nfo": {
+            "type": "string",
+            "default": "movie"
+          },
+          "nfo_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "omit_default_certification": {
+            "type": "boolean",
+            "default": false
+          },
+          "omit_default_country": {
+            "type": "boolean",
+            "default": false
+          },
+          "optimize_plex_multipart": {
+            "type": "boolean",
+            "default": false
+          },
+          "poster": {
+            "type": "string",
+            "default": "poster"
+          },
+          "structured_ratings": {
+            "type": "boolean",
+            "default": false
+          },
+          "video": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "video_named_nfo": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "PageJobs": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Job"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PageMedia": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaItem"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "required": [
+          "format_version",
+          "id",
+          "media_id",
+          "media_revision",
+          "config_revision",
+          "status",
+          "mode",
+          "operations",
+          "conflicts",
+          "required_bytes"
+        ],
+        "properties": {
+          "config_revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "destination": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Destination"
+              }
+            ]
+          },
+          "format_version": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputFile"
+            }
+          },
+          "media_id": {
+            "type": "string"
+          },
+          "media_revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "native_move_targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Output paths eligible for a Windows same-volume move without copying data."
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            }
+          },
+          "output_anchor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PreviewRequest": {
+        "type": "object",
+        "required": [
+          "filenames"
+        ],
+        "properties": {
+          "filenames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProxyTest": {
+        "type": "object",
+        "required": [
+          "proxy"
+        ],
+        "properties": {
+          "ca_bundle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "disable_tls_verification": {
+            "type": "boolean"
+          },
+          "proxy": {
+            "type": "string"
+          }
+        }
+      },
+      "ProxyTestResult": {
+        "type": "object",
+        "required": [
+          "ok",
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PublishedRelease": {
+        "type": "object",
+        "required": [
+          "tag",
+          "version",
+          "url",
+          "update_available"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "update_available": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "QueueRemoval": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "media_ids",
+              "scope"
+            ],
+            "properties": {
+              "media_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "selected"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "all"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "QueueRemovalResult": {
+        "type": "object",
+        "required": [
+          "removed",
+          "retained"
+        ],
+        "properties": {
+          "removed": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "retained": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "RemoveLibrary": {
+        "type": "object",
+        "properties": {
+          "replacement_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RescrapeMode": {
+        "type": "string",
+        "enum": [
+          "poster",
+          "nfo",
+          "both"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "required": [
+          "revision",
+          "fields"
+        ],
+        "properties": {
+          "fields": {},
+          "identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unlock": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "RuleField": {
+        "type": "string",
+        "enum": [
+          "tag",
+          "genre",
+          "actor",
+          "year",
+          "publisher",
+          "producer",
+          "series"
+        ]
+      },
+      "ScanSettings": {
+        "type": "object",
+        "properties": {
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "3gp",
+              "avi",
+              "f4v",
+              "flv",
+              "iso",
+              "m2ts",
+              "m4v",
+              "mkv",
+              "mov",
+              "mp4",
+              "mpeg",
+              "rm",
+              "rmvb",
+              "ts",
+              "vob",
+              "webm",
+              "wmv",
+              "strm",
+              "mpg"
+            ]
+          },
+          "ignored_directories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "^\\.",
+              "^#recycle$",
+              "^#整理完成$",
+              "^#不要扫描$"
+            ]
+          },
+          "ignored_identifier_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "skip_existing_nfo": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Settings": {
+        "type": "object",
+        "required": [
+          "sources",
+          "concurrency",
+          "timeout_seconds",
+          "retries",
+          "minimum_size",
+          "naming",
+          "mode",
+          "nfo",
+          "fanart",
+          "poster",
+          "extra_fanart",
+          "ai_crop"
+        ],
+        "properties": {
+          "ai_crop": {
+            "type": "boolean"
+          },
+          "ca_bundle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "concurrency": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disable_tls_verification": {
+            "type": "boolean"
+          },
+          "extra_fanart": {
+            "type": "boolean"
+          },
+          "fanart": {
+            "type": "boolean"
+          },
+          "minimum_size": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "mode": {
+            "type": "string"
+          },
+          "naming": {
+            "type": "string"
+          },
+          "nfo": {
+            "type": "boolean"
+          },
+          "nfo_mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NfoRule"
+            }
+          },
+          "output": {
+            "$ref": "#/components/schemas/OutputSettings"
+          },
+          "output_rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutputRule"
+            }
+          },
+          "poster": {
+            "type": "boolean"
+          },
+          "proxy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retries": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "scanner": {
+            "$ref": "#/components/schemas/ScanSettings"
+          },
+          "source_options": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SourceOptions"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "source_orders": {
+            "$ref": "#/components/schemas/SourceOrders"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suffix": {
+            "$ref": "#/components/schemas/SuffixSettings"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "translation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Translation"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "SourceOptions": {
+        "type": "object",
+        "properties": {
+          "extra_requests": {
+            "type": "boolean",
+            "default": false
+          },
+          "minimum_interval_ms": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The per-source mutex enforces one concurrent operation; this also spaces calls.",
+            "default": 0,
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "SourceOrders": {
+        "type": "object",
+        "properties": {
+          "cid": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "fanza"
+            ]
+          },
+          "fc2": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "fc2",
+              "javdb",
+              "javmenu"
+            ]
+          },
+          "getchu": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "dl_getchu"
+            ]
+          },
+          "gyutto": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "gyutto"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "config",
+          "revision",
+          "keys"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "config": {
+            "$ref": "#/components/schemas/Config"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeyInfo"
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SuffixPreview": {
+        "type": "object",
+        "required": [
+          "identifier",
+          "genres",
+          "tags"
+        ],
+        "properties": {
+          "disc": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "standard": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SuffixPreviewInput": {
+        "type": "object",
+        "required": [
+          "filename",
+          "suffix"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "ignored_identifier_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suffix": {
+            "$ref": "#/components/schemas/SuffixSettings"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SuffixRule": {
+        "type": "object",
+        "required": [
+          "standard",
+          "enabled",
+          "aliases",
+          "genres",
+          "tags"
+        ],
+        "properties": {
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "standard": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SuffixSettings": {
+        "type": "object",
+        "properties": {
+          "keep": {
+            "type": "boolean",
+            "default": false
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuffixRule"
+            },
+            "default": [
+              {
+                "aliases": [
+                  "CH",
+                  "中字",
+                  "中文字幕"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-C",
+                "tags": [
+                  "中文字幕"
+                ]
+              },
+              {
+                "aliases": [
+                  "UMR",
+                  "CRACKED",
+                  "破解",
+                  "无码破解",
+                  "無碼破解"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-U",
+                "tags": [
+                  "无码破解"
+                ]
+              },
+              {
+                "aliases": [
+                  "U-C",
+                  "破解-C"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-UC",
+                "tags": [
+                  "无码破解",
+                  "中文字幕"
+                ]
+              },
+              {
+                "aliases": [
+                  "LEAK",
+                  "LEAKED",
+                  "流出",
+                  "无码流出",
+                  "無碼流出",
+                  "UNCENSORED_LEAKED"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-L",
+                "tags": [
+                  "无码流出"
+                ]
+              },
+              {
+                "aliases": [
+                  "LEAKED-C",
+                  "UNCENSORED_LEAKED-C"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-LC",
+                "tags": [
+                  "无码流出",
+                  "中文字幕"
+                ]
+              },
+              {
+                "aliases": [
+                  "UNCEN",
+                  "无码",
+                  "無碼",
+                  "無修正",
+                  "无修正"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-UNCENSORED",
+                "tags": [
+                  "无码"
+                ]
+              },
+              {
+                "aliases": [],
+                "enabled": true,
+                "genres": [],
+                "standard": "-RESTORED",
+                "tags": [
+                  "修复版"
+                ]
+              },
+              {
+                "aliases": [
+                  "ULTX",
+                  "U-LTX"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-LTX",
+                "tags": [
+                  "无码破解",
+                  "LTX"
+                ]
+              },
+              {
+                "aliases": [
+                  "UCLTX"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-UC-LTX",
+                "tags": [
+                  "无码破解",
+                  "LTX",
+                  "中文字幕"
+                ]
+              },
+              {
+                "aliases": [
+                  "UL"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-U-L",
+                "tags": [
+                  "无码破解",
+                  "L阶段"
+                ]
+              },
+              {
+                "aliases": [
+                  "UCL"
+                ],
+                "enabled": true,
+                "genres": [],
+                "standard": "-UC-L",
+                "tags": [
+                  "无码破解",
+                  "L阶段",
+                  "中文字幕"
+                ]
+              },
+              {
+                "aliases": [],
+                "enabled": false,
+                "genres": [],
+                "standard": "-AI",
+                "tags": [
+                  "AI处理"
+                ]
+              }
+            ]
+          },
+          "write_nfo": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Translation": {
+        "type": "object",
+        "required": [
+          "endpoint",
+          "model",
+          "language"
+        ],
+        "properties": {
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "language": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "protected_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proxy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "TranslationCredentialInput": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "TranslationCredentialStatus": {
+        "type": "object",
+        "required": [
+          "configured"
+        ],
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TranslationReview": {
+        "type": "object",
+        "required": [
+          "revision",
+          "translation_id",
+          "fields",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "overwrite_manual": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "translation_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCheck": {
+        "type": "object",
+        "required": [
+          "current_version"
+        ],
+        "properties": {
+          "current_version": {
+            "type": "string"
+          },
+          "latest": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PublishedRelease"
+              }
+            ]
+          }
+        }
+      },
+      "VersionedSettings": {
+        "type": "object",
+        "required": [
+          "revision",
+          "settings"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        }
+      },
+      "VideoInfo": {
+        "type": "object",
+        "required": [
+          "audio_codecs"
+        ],
+        "properties": {
+          "audio_codecs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "video_codec": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "WorkDirectory": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

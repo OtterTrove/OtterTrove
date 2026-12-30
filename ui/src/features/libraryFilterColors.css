@@ -1,0 +1,10 @@
+.library-filter-color {
+  --filter-key-bg: hsl(var(--filter-hue) 48% 92%);
+  --filter-key-ink: hsl(var(--filter-hue) 46% 27%);
+  --filter-key-line: hsl(var(--filter-hue) 26% 76%);
+}
+:root[data-theme="dark"] .library-filter-color {
+  --filter-key-bg: hsl(var(--filter-hue) 24% 24%);
+  --filter-key-ink: hsl(var(--filter-hue) 58% 82%);
+  --filter-key-line: hsl(var(--filter-hue) 20% 41%);
+}

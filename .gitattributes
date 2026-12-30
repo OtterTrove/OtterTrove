@@ -1,0 +1,4 @@
+worker/src/ottertrove_adapters/providers/*.py text eol=lf
+worker/src/ottertrove_adapters/resources/** -text whitespace=cr-at-eol
+packaging/linux/*.sh text eol=lf
+worker/tests/fixtures/captured-*/**/*.bin binary

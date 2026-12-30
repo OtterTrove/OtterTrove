@@ -1,0 +1,223 @@
+/* A single reading surface for the library's stages. Each number opens its actual filter. */
+.pipeline {
+  margin-block-end: var(--space-7);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.pipeline-heading,
+.pipeline-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--panel-padding);
+}
+.pipeline-next {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.pipeline-heading h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.pipeline-heading h2 span {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.stage-arrow {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.organized-progress {
+  display: block;
+  appearance: none;
+  width: calc(100% - 2 * var(--panel-padding));
+  height: 6px;
+  margin: 0 var(--panel-padding) var(--space-6);
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--hairline);
+  accent-color: var(--success);
+}
+.organized-progress::-webkit-progress-bar { background: var(--hairline); }
+.organized-progress::-webkit-progress-value { background: var(--success); border-radius: 6px; }
+.organized-progress::-moz-progress-bar { background: var(--success); }
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+}
+.pipeline-stages button {
+  position: relative;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+  padding: var(--space-5) var(--panel-padding);
+  border: 0;
+  border-inline-end: 1px solid var(--hairline);
+  border-radius: 0;
+  min-width: 0;
+}
+.stage-arrow {
+  color: var(--muted);
+  position: absolute;
+  right: var(--space-4);
+}
+.pipeline-stages button.recommended :is(.app-icon, strong) {
+  color: var(--foreground-link);
+}
+.pipeline-stages button:last-child {
+  border-inline-end: 0;
+}
+.pipeline-stages button:focus-visible {
+  outline-offset: -3px;
+}
+.pipeline-stages button.recommended {
+  background: var(--selected);
+  box-shadow: inset 0 2px var(--primary);
+}
+.stage-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.stage-label svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.pipeline-stages strong {
+  font-size: var(--text-xl);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.pipeline-next {
+  background: var(--subtle);
+  border-top: 1px solid var(--hairline);
+  min-height: 44px;
+  padding-block: 4px;
+}
+.workbench-columns {
+  gap: var(--space-6);
+}
+.workbench-columns > :is(section, aside) {
+  min-width: 0;
+  padding: var(--space-5) var(--panel-padding);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--panel-shadow);
+  overflow-wrap: anywhere;
+}
+.workbench-columns .section-heading {
+  margin-bottom: var(--space-3);
+}
+.workbench-columns .empty-state {
+  border: 0;
+  box-shadow: none;
+}
+.workbench-columns .attention-row {
+  padding-block: var(--space-5);
+}
+.attention-row:last-child {
+  border-bottom: none;
+}
+.attention-row p .mono {
+  margin-inline-end: var(--space-4);
+  color: var(--text);
+}
+.attention-row button {
+  white-space: nowrap;
+}
+.recent-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: var(--space-3) var(--space-4);
+  gap: 0 var(--space-3);
+}
+.recent-row .text-action {
+  grid-area: 1 / 1;
+  padding-inline: 0;
+  justify-self: start;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.recent-row .status-badge {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.recent-row .app-icon {
+  width: var(--icon-sm);
+}
+.activity-strip {
+  padding-block: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.activity-strip > button {
+  margin-left: auto;
+}
+.activity-strip > div {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 651px) and (max-width: 1199px) {
+  .stage-arrow {
+    display: none;
+  }
+  .pipeline-stages button {
+    padding-inline: var(--space-4);
+  }
+}
+.pipeline-next b {
+  color: var(--text);
+}
+@media (max-width: 1050px) {
+  .pipeline-stages button {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .workbench-columns > aside {
+    margin-top: 0;
+  }
+  .pipeline-heading h2 span {
+    display: block;
+    font-size: var(--text-xs);
+  }
+  .organized-progress {
+    margin-bottom: var(--space-4);
+  }
+  .pipeline-stages {
+    display: flex;
+    flex-direction: column;
+  }
+  .pipeline-stages button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hairline);
+    min-height: 44px;
+  }
+  .pipeline-stages strong {
+    font-size: var(--text-md);
+    margin-right: var(--space-7);
+  }
+  .pipeline-stages button.recommended {
+    box-shadow: inset 2px 0 var(--primary);
+  }
+  .pipeline-heading {
+    padding-block: 12px;
+  }
+  .pipeline-next {
+    flex-wrap: wrap;
+  }
+}

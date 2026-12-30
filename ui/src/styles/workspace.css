@@ -1,0 +1,618 @@
+/* Shared workspace chrome and route surfaces. Layout breakpoints follow style.css. */
+.sidebar {
+  background: var(--sidebar-surface);
+  border-color: var(--hairline);
+}
+.sidebar .brand {
+  padding-inline: var(--space-3);
+}
+.nav-heading {
+  margin: var(--space-2) var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.055em;
+}
+.sidebar nav .nav-heading:not(:first-child) {
+  margin-top: var(--space-6);
+}
+.sidebar .nav-count {
+  background: var(--selected);
+  padding-inline: 7px;
+  border-radius: 6px;
+}
+.sidebar-actions .sign-out {
+  margin-inline-start: auto;
+}
+.sidebar nav {
+  gap: var(--space-2);
+}
+.sidebar nav a {
+  transition:
+    color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+.sidebar nav a.active {
+  background: var(--surface);
+  box-shadow:
+    var(--panel-shadow),
+    inset 3px 0 var(--primary);
+  color: var(--foreground-link);
+}
+.sidebar-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-5);
+}
+.topbar {
+  background: var(--surface);
+  font-size: var(--text-sm);
+  border-color: var(--hairline);
+}
+.breadcrumbs .app-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--control-border);
+}
+.queue-indicator {
+  font-variant-numeric: tabular-nums;
+}
+.page-heading {
+  align-items: flex-start;
+  padding-bottom: 0;
+  row-gap: var(--space-4);
+}
+.page-heading h1,
+.startup h1,
+.login-shell h1 {
+  letter-spacing: -0.025em;
+}
+.page-heading p {
+  max-width: 64ch;
+  line-height: 1.65;
+}
+button.primary,
+.login-form button.primary {
+  border-radius: var(--radius-action);
+  padding-inline: var(--space-5);
+}
+.table-wrap,
+.media-card,
+.settings-body,
+.pipeline,
+.plan-summary,
+.job-detail-heading,
+.library-filter-editor {
+  box-shadow: var(--panel-shadow);
+}
+.table-wrap,
+.media-card,
+.plan-summary,
+.job-result-overview {
+  border-radius: var(--radius-md);
+}
+.table-wrap th {
+  font-weight: var(--weight-semibold);
+  color: var(--muted);
+}
+.table-wrap tbody td {
+  border-bottom-color: var(--hairline);
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.empty-state > .app-icon {
+  width: 52px;
+  height: 52px;
+  padding: var(--space-4);
+  background: var(--subtle);
+  color: var(--foreground-link);
+  border-radius: var(--radius-md);
+}
+.empty-state > h2 {
+  font-size: var(--text-md);
+  margin-block-end: var(--space-5);
+}
+/* The workbench figures read as one summary; the actual work follows below. */
+.overview-strip {
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  gap: var(--space-6);
+}
+.overview-strip > div {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 6rem;
+  align-content: center;
+}
+.overview-strip strong {
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-variant-numeric: tabular-nums;
+}
+.overview-strip small {
+  align-self: end;
+}
+.activity-strip {
+  border-inline-start: 3px solid var(--selected-border);
+}
+.attention-row {
+  border-color: var(--hairline);
+}
+.recent-row {
+  gap: var(--space-2);
+}
+/* Library and sources keep compact toolbars and full-width detail rows. */
+.library-toolbar {
+  row-gap: var(--space-4);
+}
+.browse-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--panel-shadow);
+  margin-bottom: var(--space-5);
+}
+.browse-tools > .library-toolbar,
+.browse-tools > .filter-tabs {
+  margin: 0;
+}
+.browse-tools > .filter-tabs {
+  gap: var(--space-2);
+}
+.browse-tools .inline-label {
+  max-width: 100%;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.browse-tools .inline-label .app-select {
+  max-width: min(24rem, 50vw);
+  color: var(--text);
+}
+.browse-tools .search-field {
+  border-color: var(--action-border);
+  width: min(100%, 20rem);
+}
+.browse-tools .search-field input {
+  flex: 1;
+  width: 100%;
+}
+.search-field .clear-search {
+  color: var(--muted);
+  margin-right: calc(-1 * var(--space-3));
+}
+.browse-tools > :nth-child(2):not(p) {
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+.browse-tools .batch-active {
+  color: var(--foreground-link);
+}
+.browse-tools:has(.batch-active) {
+  border-color: var(--selected-border);
+}
+@media (max-width: 759px) {
+  .browse-tools {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  .browse-tools .library-toolbar > .inline-label {
+    flex: 1 1 100%;
+  }
+  .browse-tools .inline-label .app-select {
+    max-width: 100%;
+  }
+  .browse-tools .search-field {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+  .browse-tools .library-toolbar {
+    gap: var(--space-3);
+  }
+  .browse-tools > .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+  .browse-tools .filter-tabs button {
+    padding-inline: var(--space-2);
+  }
+  .browse-tools > .phase-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .browse-tools > .source-types {
+    grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 355px) {
+  .browse-tools > .phase-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .browse-tools > .source-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.filter-tabs button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.filter-tabs button.active {
+  font-weight: var(--weight-semibold);
+  color: var(--foreground-link);
+  background: var(--selected);
+  border-color: var(--selected-border);
+}
+.media-card-art {
+  background: var(--sidebar-surface);
+}
+.media-title strong,
+.media-card-content h2 {
+  font-weight: var(--weight-semibold);
+}
+.source-detail-cell,
+.comparison-table .adopted-column {
+  background: var(--subtle);
+}
+/* Secondary reading surfaces stay quiet next to the editable values. */
+.identity-card,
+.field-evidence,
+.field-group,
+.review-queue {
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.field-group {
+  margin-bottom: var(--space-5);
+  padding-block: var(--space-4);
+}
+.field-group > summary {
+  min-height: var(--control-h);
+  color: var(--text);
+}
+.field-group > summary .muted {
+  margin-inline-start: auto;
+  font-weight: var(--weight-regular);
+}
+.field-group-content {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+.metadata-field:last-child {
+  margin-bottom: var(--space-2);
+}
+.metadata-field:focus-within .field-heading label {
+  color: var(--foreground-link);
+}
+.review-queue button {
+  overflow-wrap: anywhere;
+}
+.review-queue button:focus-visible,
+.pane-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+.pane-tabs {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-action);
+  padding: var(--space-2);
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.pane-tabs button {
+  flex: 1 0 auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  padding-inline: var(--space-3);
+}
+.pane-tabs button.active {
+  background: var(--selected);
+  border-color: var(--selected-border);
+  font-weight: var(--weight-semibold);
+}
+.review-main > .save-bar {
+  box-shadow: var(--shadow-popover);
+  bottom: var(--space-3);
+}
+.review-main :is(input, textarea, select, button) {
+  scroll-margin-bottom: 8rem;
+}
+.review-tools {
+  display: none;
+}
+@media (max-width: 1279px) {
+  .review-tools {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .review-tools .app-icon {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+  .review-tools [aria-expanded="true"] {
+    color: var(--foreground-link);
+    background: var(--selected);
+    border-color: var(--selected-border);
+  }
+  .review-tools [aria-expanded="true"] .app-icon:last-child {
+    transform: rotate(180deg);
+  }
+  .review-queue.expanded {
+    display: block;
+    position: static;
+    max-height: 42dvh;
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .evidence-toggle {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .field-evidence.expanded {
+    display: block;
+    position: static;
+    grid-row: 1;
+    max-height: 50dvh;
+  }
+}
+@media (max-width: 540px) {
+  .pane-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .review-tools button {
+    flex: 1;
+    padding-inline: var(--space-2);
+  }
+  .review-main :is(input, textarea, select, button) {
+    scroll-margin-bottom: 12rem;
+  }
+}
+.review-queue button.active {
+  box-shadow: inset 2px 0 var(--primary);
+}
+.plan-summary,
+.job-result-overview {
+  overflow: hidden;
+}
+.plan-summary > div,
+.job-result-overview > div {
+  padding: var(--space-6);
+}
+.plan-confirmation {
+  border-radius: var(--radius-md);
+  border-inline-start: 3px solid var(--primary);
+}
+.plan-confirmation.move-confirmation {
+  border-inline-start-color: var(--warning);
+  background: var(--warning-soft);
+}
+.plan-confirmation > p {
+  font-size: var(--text-sm);
+}
+.plan-confirmation .danger {
+  margin-inline-start: auto;
+}
+.impact-table .path-cell:last-child {
+  background: var(--subtle);
+}
+.impact-table .path-cell:last-child p {
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+.job-timeline {
+  border-inline-start: 1px solid var(--border);
+  margin-inline-start: 5px;
+}
+.job-timeline > li {
+  position: relative;
+  padding-inline-start: var(--space-6);
+}
+.job-timeline > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -4px;
+  top: var(--space-7);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--control-border);
+}
+.wizard form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--panel-padding);
+}
+.stepper {
+  gap: var(--space-4);
+  border-bottom: 0;
+  padding: 0;
+}
+.stepper li {
+  flex: 1;
+  align-items: center;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: var(--space-4);
+}
+.stepper li:is(.active, .complete) {
+  border-color: var(--primary);
+}
+.stepper .active span {
+  color: var(--on-primary);
+  background: var(--primary-fill);
+  border-color: transparent;
+}
+.startup {
+  background: var(--subtle);
+}
+.login-shell {
+  background: var(--surface);
+}
+.login-intro {
+  background:
+    radial-gradient(ellipse at 15% 20%, var(--surface), transparent 85%),
+    var(--selected);
+  border-color: var(--selected-border);
+  padding-inline: clamp(32px, 7vw, 128px);
+}
+.login-intro h1 {
+  font-size: clamp(32px, 3.7vw, 54px);
+  line-height: 1.22;
+}
+.login-form {
+  width: min(390px, 88%);
+}
+.login-form .primary {
+  min-height: var(--touch-h);
+}
+.login-intro .brand-symbol {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+.login-form h2 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+}
+dialog.confirm-dialog[open],
+.app-select-menu[data-state="open"] {
+  animation: workspace-reveal var(--duration-normal) var(--ease-out);
+}
+@keyframes workspace-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 1100px) {
+  #main,
+  .topbar {
+    padding-inline: clamp(24px, 3vw, 56px);
+  }
+}
+@media (max-width: 759px) {
+  .page-heading {
+    margin-bottom: var(--space-5);
+  }
+  .overview-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+  .overview-strip > div {
+    min-width: 0;
+  }
+  .overview-strip small {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .wizard form {
+    padding: var(--space-4);
+  }
+  .stepper {
+    gap: var(--space-3);
+  }
+  .stepper li {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.confirm-dialog[open],
+  .app-select-menu[data-state="open"] {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .sidebar nav a.active,
+  .filter-tabs button.active {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+  .stepper .active {
+    border-color: Highlight;
+  }
+}
+
+@media (min-width: 760px) {
+  .page-heading .heading-actions > .app-select {
+    max-width: min(32vw, 24rem);
+  }
+}
+.probe-result {
+  padding: var(--space-5) var(--panel-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.probe-result .section-heading {
+  margin: 0 0 var(--space-3);
+}
+.probe-result .mono {
+  margin-inline-start: 0.4em;
+  font-size: var(--text-sm);
+}
+.probe-result .diagnosis {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.probe-result .text-action {
+  margin-top: var(--space-2);
+}
+
+.sidebar {
+  overflow-y: auto;
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .sidebar .collapse-nav {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  .sidebar .theme-toggle {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Theme ripple from discord-quest-helper, scoped to manual theme switches. */
+html.theme-view-transition::view-transition-old(root),
+html.theme-view-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-view-transition::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+html.theme-view-transition::view-transition-old(root) {
+  z-index: 1;
+}
+html.theme-view-transition::view-transition-new(root) {
+  z-index: 999;
+  clip-path: circle(0 at var(--theme-transition-x) var(--theme-transition-y));
+}
+
+/* Capture the final palette inside the ripple even on controls with hover transitions. */
+html.theme-view-transition *,
+html.theme-view-transition *::before,
+html.theme-view-transition *::after {
+  transition-property: none !important;
+}

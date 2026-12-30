@@ -1,0 +1,125 @@
+name: OtterTrove Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main']
+    paths: ['VERSION']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    environment: release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      signing_configured: ${{ steps.signing.outputs.configured }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare build metadata from VERSION
+        id: version
+        shell: pwsh
+        run: |
+          python tools/sync_version.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content -LiteralPath VERSION -Raw).Trim()
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - uses: dtolnay/rust-toolchain@1.92.0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.10.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g pnpm@11.18.0
+      - name: Check release signing configuration
+        id: signing
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          OTTERTROVE_UPDATER_PUBLIC_KEY: ${{ vars.OTTERTROVE_UPDATER_PUBLIC_KEY }}
+        run: |
+          $configured = [bool]$env:TAURI_SIGNING_PRIVATE_KEY -and [bool]$env:OTTERTROVE_UPDATER_PUBLIC_KEY
+          "configured=$($configured.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          if (-not $configured) {
+            Write-Host 'Release signing is not configured; skipping the signed package and publish steps.'
+          }
+      - name: Build signed Windows installer
+        if: steps.signing.outputs.configured == 'true'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          OTTERTROVE_UPDATER_PUBLIC_KEY: ${{ vars.OTTERTROVE_UPDATER_PUBLIC_KEY }}
+          OTTERTROVE_UPDATER_ENDPOINT: ${{ vars.OTTERTROVE_UPDATER_ENDPOINT }}
+          OTTERTROVE_UPDATER_GITHUB_RELEASES: ${{ vars.OTTERTROVE_UPDATER_GITHUB_RELEASES }}
+        run: |
+          $source = @()
+          if ($env:OTTERTROVE_UPDATER_ENDPOINT) {
+            $source += @("--updater-endpoint", $env:OTTERTROVE_UPDATER_ENDPOINT)
+          }
+          if ($env:OTTERTROVE_UPDATER_GITHUB_RELEASES -eq 'true') {
+            $source += "--github-releases"
+          }
+          uv run --project worker --frozen --python 3.12 --extra ai python tools/build_windows.py --signed --updater-public-key "$env:OTTERTROVE_UPDATER_PUBLIC_KEY" @source
+      - name: Generate Windows update manifest
+        if: steps.signing.outputs.configured == 'true'
+        shell: pwsh
+        run: |
+          python tools/windows_update_manifest.py "${{ steps.version.outputs.version }}" "$env:GITHUB_REPOSITORY" desktop/target/release/bundle/nsis
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.configured == 'true'
+        with:
+          name: ottertrove-signed-windows
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            desktop/target/release/bundle/nsis/OtterTrove_${{ steps.version.outputs.version }}_x64-setup.exe
+            desktop/target/release/bundle/nsis/OtterTrove_${{ steps.version.outputs.version }}_x64-setup.exe.sig
+            desktop/target/release/bundle/nsis/latest.json
+
+  publish:
+    needs: package
+    if: needs.package.outputs.signing_configured == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ needs.package.outputs.version }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ottertrove-signed-windows
+      - name: Create tag and publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v${VERSION:?Missing VERSION}"
+          installer="OtterTrove_${VERSION}_x64-setup.exe"
+          for file in "$installer" "$installer.sig" latest.json; do
+            [[ -s "$file" ]] || { echo "::error::Missing or empty asset: $file"; exit 1; }
+          done
+
+          # --target only affects new tags. Never attach a build to another commit.
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" \
+            --jq ".[] | select(.ref == \"refs/tags/$tag\") | .object.sha")
+          if [[ -n "$existing" && "$existing" != "$GITHUB_SHA" ]]; then
+            echo "::error::Tag $tag already exists and does not point directly to $GITHUB_SHA"
+            exit 1
+          fi
+
+          flags=()
+          if [[ "$VERSION" == *-* ]]; then
+            flags+=(--prerelease --latest=false)
+          fi
+          gh release create "$tag" "$installer" "$installer.sig" latest.json \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "OtterTrove $tag" --generate-notes "${flags[@]}"

@@ -1,0 +1,850 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "asset",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/AssetParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "AssetParams": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "staging_dir": {
+          "title": "Staging Dir",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "poster": {
+          "default": false,
+          "title": "Poster",
+          "type": "boolean"
+        },
+        "ai_crop": {
+          "default": false,
+          "title": "Ai Crop",
+          "type": "boolean"
+        },
+        "image_format": {
+          "default": "JPEG",
+          "enum": [
+            "JPEG",
+            "PNG",
+            "WEBP"
+          ],
+          "title": "Image Format",
+          "type": "string"
+        },
+        "original_cache_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Cache Name"
+        },
+        "expected_original_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Original Sha256"
+        },
+        "settings": {
+          "$ref": "#/$defs/Network"
+        }
+      },
+      "required": [
+        "url",
+        "staging_dir",
+        "name"
+      ],
+      "title": "AssetParams",
+      "type": "object"
+    },
+    "CoverParams": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "ai_crop": {
+          "default": false,
+          "title": "Ai Crop",
+          "type": "boolean"
+        },
+        "settings": {
+          "$ref": "#/$defs/Network"
+        }
+      },
+      "required": [
+        "url",
+        "settings"
+      ],
+      "title": "CoverParams",
+      "type": "object"
+    },
+    "Identification": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "normal",
+            "fc2",
+            "cid",
+            "getchu",
+            "gyutto",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "canonical": {
+          "title": "Canonical",
+          "type": "string"
+        },
+        "dvd_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dvd Ids",
+          "type": "array"
+        },
+        "cids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cids",
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "manual_locked": {
+          "default": false,
+          "title": "Manual Locked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "raw",
+        "canonical"
+      ],
+      "title": "Identification",
+      "type": "object"
+    },
+    "Network": {
+      "additionalProperties": false,
+      "properties": {
+        "proxy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proxy"
+        },
+        "timeout_seconds": {
+          "default": 30,
+          "maximum": 180,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        },
+        "cookies": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Cookies",
+          "type": "object"
+        },
+        "credential_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Source"
+        },
+        "scoped_cookies": {
+          "items": {
+            "$ref": "#/$defs/ScopedCookie"
+          },
+          "title": "Scoped Cookies",
+          "type": "array"
+        },
+        "ca_bundle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ca Bundle"
+        },
+        "disable_tls_verification": {
+          "default": false,
+          "title": "Disable Tls Verification",
+          "type": "boolean"
+        },
+        "extra_requests": {
+          "default": false,
+          "title": "Extra Requests",
+          "type": "boolean"
+        }
+      },
+      "title": "Network",
+      "type": "object"
+    },
+    "Ping": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "ping",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/PingParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method"
+      ],
+      "title": "Ping",
+      "type": "object"
+    },
+    "PingParams": {
+      "additionalProperties": false,
+      "properties": {
+        "validate_bundle": {
+          "default": false,
+          "title": "Validate Bundle",
+          "type": "boolean"
+        }
+      },
+      "title": "PingParams",
+      "type": "object"
+    },
+    "PreviewCover": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "preview_cover",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/CoverParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "PreviewCover",
+      "type": "object"
+    },
+    "ProxyTest": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "test_proxy",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ProxyTestParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "ProxyTest",
+      "type": "object"
+    },
+    "ProxyTestParams": {
+      "additionalProperties": false,
+      "properties": {
+        "settings": {
+          "$ref": "#/$defs/Network"
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "title": "ProxyTestParams",
+      "type": "object"
+    },
+    "ScopedCookie": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "host_only": {
+          "title": "Host Only",
+          "type": "boolean"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "secure": {
+          "title": "Secure",
+          "type": "boolean"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "domain",
+        "host_only",
+        "path",
+        "secure"
+      ],
+      "title": "ScopedCookie",
+      "type": "object"
+    },
+    "Scrape": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "scrape",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ScrapeParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "Scrape",
+      "type": "object"
+    },
+    "ScrapeParams": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "airav",
+            "avsox",
+            "avwiki",
+            "dl_getchu",
+            "fanza",
+            "fc2",
+            "fc2ppvdb",
+            "gyutto",
+            "jav321",
+            "javbus",
+            "javdatabase",
+            "javdb",
+            "javfree",
+            "javlib",
+            "javmenu",
+            "mgstage",
+            "njav",
+            "prestige"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "identifier": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "identification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "settings": {
+          "$ref": "#/$defs/Network"
+        }
+      },
+      "required": [
+        "source",
+        "identifier"
+      ],
+      "title": "ScrapeParams",
+      "type": "object"
+    },
+    "Translate": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "translate",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/TranslateParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "Translate",
+      "type": "object"
+    },
+    "TranslateParams": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "translation": {
+          "$ref": "#/$defs/Translation"
+        },
+        "settings": {
+          "$ref": "#/$defs/Network"
+        },
+        "credential": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential"
+        }
+      },
+      "required": [
+        "metadata",
+        "translation"
+      ],
+      "title": "TranslateParams",
+      "type": "object"
+    },
+    "Translation": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "default": "openai",
+          "enum": [
+            "google",
+            "baidu",
+            "azure",
+            "claude",
+            "openai"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "endpoint": {
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "language": {
+          "title": "Language",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "enum": [
+              "title",
+              "plot"
+            ],
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "proxy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proxy"
+        },
+        "app_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "App Id"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "protected_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Protected Terms",
+          "type": "array"
+        },
+        "timeout_seconds": {
+          "default": 120,
+          "maximum": 180,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "endpoint",
+        "model",
+        "language"
+      ],
+      "title": "Translation",
+      "type": "object"
+    },
+    "VideoInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0",
+          "title": "Jsonrpc",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": 2,
+          "title": "Protocol Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "video_info",
+          "title": "Method",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/VideoInfoParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "protocol_version",
+        "id",
+        "deadline_ms",
+        "method",
+        "params"
+      ],
+      "title": "VideoInfo",
+      "type": "object"
+    },
+    "VideoInfoParams": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 32768,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "VideoInfoParams",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "asset": "#/$defs/Asset",
+      "ping": "#/$defs/Ping",
+      "preview_cover": "#/$defs/PreviewCover",
+      "scrape": "#/$defs/Scrape",
+      "test_proxy": "#/$defs/ProxyTest",
+      "translate": "#/$defs/Translate",
+      "video_info": "#/$defs/VideoInfo"
+    },
+    "propertyName": "method"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Ping"
+    },
+    {
+      "$ref": "#/$defs/Scrape"
+    },
+    {
+      "$ref": "#/$defs/Asset"
+    },
+    {
+      "$ref": "#/$defs/Translate"
+    },
+    {
+      "$ref": "#/$defs/ProxyTest"
+    },
+    {
+      "$ref": "#/$defs/PreviewCover"
+    },
+    {
+      "$ref": "#/$defs/VideoInfo"
+    }
+  ]
+}

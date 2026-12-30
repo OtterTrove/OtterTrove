@@ -1,0 +1,148 @@
+/* OtterTrove v2 shared design tokens, adopted by the v2 UI. */
+:root {
+  color-scheme: light;
+  --film-orange: #f4975a;
+  --canvas: #f8f7f5;
+  --surface: #fff;
+  --subtle: #f8f6f3;
+  --text: #1d1815;
+  --muted: #685c55;
+  --border: #e4dfd9;
+  --action-border: #d5cdc5;
+  --control-border: #988a80;
+  --primary: #aa481f;
+  --foreground-link: #98421b;
+  --primary-fill: var(--film-orange);
+  --primary-hover: #ed8648;
+  --primary-active: #dd7639;
+  --on-primary: #281509;
+  --selected: #fff0e5;
+  --selected-border: #e7b89a;
+  --success: #026b3f;
+  --success-soft: #eaf6ef;
+  --warning: #8a5300;
+  --warning-soft: #fff4de;
+  --danger: #b42318;
+  --danger-soft: #fff0ee;
+  --disabled-text: #6e625b;
+  --disabled-bg: #eee7e1;
+  --ring: #a44018;
+  --overlay: #1d181566;
+  --font-ui:
+    "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei",
+    "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+  --text-xs: 12px;
+  --text-mono: 13px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-display: 32px;
+  --leading-xs: 18px;
+  --leading-sm: 22px;
+  --leading-md: 24px;
+  --leading-lg: 28px;
+  --leading-xl: 38px;
+  --leading-display: 42px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --space-0: 0px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-round: 50%;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --control-h: 36px;
+  --row-h: 56px;
+  --touch-h: 44px;
+  --icon: 20px;
+  --icon-sm: 16px;
+  --icon-stroke: 1.75;
+  --nav-w: 224px;
+  --sidebar-surface: #f1eeea;
+  --hairline: #ebe6e0;
+  --panel-shadow: 0 1px 3px #3d271309;
+  --panel-padding: clamp(16px, 2vw, 26px);
+  --radius-action: 10px;
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --nav-compact-w: 72px;
+  --header-h: 56px;
+  --queue-w: 224px;
+  --evidence-w: 300px;
+  --editor-min: 480px;
+  --readable-max: 720px;
+  --dialog-w: 480px;
+  --popover-w: 320px;
+  --shadow-popover: 0 4px 8px #1d18150d, 0 16px 32px #1d181512;
+  --shadow-dialog: 0 8px 20px #1d181514, 0 24px 64px #1d18151f;
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-enter: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-popover: 20;
+  --z-drawer: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sidebar-surface: #1c1a19;
+  --hairline: #393531;
+  --canvas: #171615;
+  --surface: #23211f;
+  --subtle: #2b2825;
+  --panel-shadow: 0 2px 6px #120e0b33;
+  --text: #f6f0eb;
+  --muted: #bdb0a7;
+  --border: #49403a;
+  --action-border: #61564e;
+  --control-border: #99897e;
+  --primary: #ffad7b;
+  --foreground-link: #ffad7b;
+  --selected: #3b281d;
+  --selected-border: #8f5f45;
+  --success: #78d9a9;
+  --success-soft: #173b2d;
+  --warning: #f4c16a;
+  --warning-soft: #3b2c15;
+  --danger: #ff9d93;
+  --danger-soft: #422420;
+  --disabled-text: #b2a69e;
+  --disabled-bg: #342c27;
+  --ring: #ffb789;
+  --overlay: #0009;
+}
+:root[data-density="compact"] {
+  --control-h: 32px;
+  --row-h: 44px;
+}
+@media (pointer: coarse) {
+  :root {
+    --control-h: 44px;
+    --row-h: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-enter: 0ms;
+  }
+}

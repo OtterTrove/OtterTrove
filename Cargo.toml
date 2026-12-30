@@ -1,0 +1,15 @@
+[workspace]
+members = ["engine"]
+exclude = ["desktop"]
+resolver = "2"
+
+[workspace.package]
+# Generated from VERSION by tools/sync_version.py
+version = "0.1.0-beta1"
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.92"
+
+[profile.release]
+lto = "thin"
+strip = true

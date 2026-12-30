@@ -1,0 +1,536 @@
+{
+  "format_version": 1,
+  "sources": [
+    {
+      "id": "airav",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "dvdid",
+        "genre",
+        "plot",
+        "producer",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "ea75009daff52644ba6020b0acf9b4e590cbdfc4573c50f1ead037dd169f949a",
+      "cookie_host": "airav.io"
+    },
+    {
+      "id": "avsox",
+      "identifier_types": [
+        "normal",
+        "fc2"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "producer",
+        "publish_date",
+        "serial",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "FC2-985469",
+      "acceptance": "unverified",
+      "code_sha256": "303922ba42f365942f513280442a8d66950f317c1807ff8a0d82e1b7720e01cc",
+      "cookie_host": "avsox.click"
+    },
+    {
+      "id": "avwiki",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "cover",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "259LUXU-593",
+      "acceptance": "unverified",
+      "code_sha256": "5a29a2cf59bd929044647f6e30e26cc331c4d2a09ef06bea83bb93e30152347b",
+      "cookie_host": "av-wiki.net"
+    },
+    {
+      "id": "dl_getchu",
+      "identifier_types": [
+        "getchu"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "plot",
+        "preview_pics",
+        "producer",
+        "publish_date",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "GETCHU-4052694",
+      "acceptance": "unverified",
+      "code_sha256": "615c46a8823ed8cb21c042f8c4f2f101b848ee715a6dc1c506779ead9debe7c6",
+      "cookie_host": "dl.getchu.com"
+    },
+    {
+      "id": "fanza",
+      "identifier_types": [
+        "cid"
+      ],
+      "fields": [
+        "actress",
+        "cid",
+        "cover",
+        "director",
+        "duration",
+        "genre",
+        "genre_id",
+        "plot",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "score",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": true,
+      "probe": "1stars931r",
+      "acceptance": "unverified",
+      "code_sha256": "a8cd7dac79fbb6d4d1d81539d050105a3ebf0e8e9000e0ddfd3304e038ff3e25",
+      "cookie_host": "www.dmm.co.jp"
+    },
+    {
+      "id": "fc2",
+      "identifier_types": [
+        "fc2"
+      ],
+      "fields": [
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "score",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": true,
+      "probe": "FC2-718323",
+      "acceptance": "unverified",
+      "code_sha256": "7744cf87c63022b3f5edf5252908dc081a857c537ab58652c05337e583094b4c",
+      "cookie_host": "adult.contents.fc2.com"
+    },
+    {
+      "id": "fc2ppvdb",
+      "identifier_types": [
+        "fc2"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "preview_pics",
+        "preview_video",
+        "publish_date",
+        "publisher",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "FC2-985469",
+      "acceptance": "unverified",
+      "code_sha256": "6c039fad6b36fba9239ec9704c95ac462b975641c15eef891e58cc311d2d3971",
+      "cookie_host": "fc2ppvdb.com"
+    },
+    {
+      "id": "gyutto",
+      "identifier_types": [
+        "gyutto"
+      ],
+      "fields": [
+        "cover",
+        "dvdid",
+        "genre",
+        "plot",
+        "preview_pics",
+        "producer",
+        "publish_date",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "GYUTTO-266923",
+      "acceptance": "unverified",
+      "code_sha256": "90e5f6a56caf3200c5eaf51aeaa661b181d93a7beb2a03e83fc3578f0c505be1",
+      "cookie_host": "gyutto.com"
+    },
+    {
+      "id": "jav321",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "actress_pics",
+        "cid",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "genre_id",
+        "plot",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "score",
+        "serial",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "7b27c45da99bb53f7453943b5746146d83a8de65447584fe548428768c84cfcd",
+      "cookie_host": "www.jav321.com"
+    },
+    {
+      "id": "javbus",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "actress_pics",
+        "cover",
+        "director",
+        "duration",
+        "dvdid",
+        "genre",
+        "genre_id",
+        "genre_norm",
+        "preview_pics",
+        "producer",
+        "publish_date",
+        "publisher",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "provider_genres",
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "db3bf30aaa3b08b8b5d0851ace09c8d40c8b410038c000178d0fd98251707094",
+      "cookie_host": "www.javbus.com"
+    },
+    {
+      "id": "javdatabase",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "genre",
+        "producer",
+        "publish_date",
+        "serial",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "d249e07f846194684a48fce9c421978df16de0b482f6be4dc506e2694a6b51ba",
+      "cookie_host": "www.javdatabase.com"
+    },
+    {
+      "id": "javdb",
+      "identifier_types": [
+        "normal",
+        "fc2"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "director",
+        "duration",
+        "dvdid",
+        "genre",
+        "genre_id",
+        "genre_norm",
+        "magnet",
+        "ori_title",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "publisher",
+        "score",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "provider_genres",
+        "normalize"
+      ],
+      "extra_requests": true,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "7c419ab71866f67dce48e1bdc97b200c78aa34c2f13c93131e8f840305dc53a8",
+      "cookie_host": "javdb.com",
+      "login": {
+        "url": "https://javdb.com/login",
+        "required": [
+          "_jdb_session"
+        ],
+        "optional": []
+      }
+    },
+    {
+      "id": "javfree",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "plot",
+        "preview_pics",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "9252f680f022abbd57473f9ae1b28029a63653c6cb5bf0b67624e4c919035261",
+      "cookie_host": "javfree.me"
+    },
+    {
+      "id": "javlib",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "director",
+        "duration",
+        "dvdid",
+        "genre",
+        "producer",
+        "publish_date",
+        "publisher",
+        "score",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "5326158311e59711ae14dcc097c6bceade6b367d51814f527b99c9540d402797",
+      "cookie_host": "www.javlibrary.com",
+      "login": {
+        "url": "https://www.javlibrary.com/en/login.php",
+        "required": [
+          "userid",
+          "session"
+        ],
+        "optional": [
+          "PHPSESSID"
+        ]
+      }
+    },
+    {
+      "id": "javmenu",
+      "identifier_types": [
+        "normal",
+        "fc2"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "genre",
+        "producer",
+        "publish_date",
+        "serial",
+        "title",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "b93b351083ff3722f278a4337e4837d3276f785bc8c81b52a2bf529739e219fe",
+      "cookie_host": "javmenu.com"
+    },
+    {
+      "id": "mgstage",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "plot",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "score",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": true,
+      "probe": "SIRO-4718",
+      "acceptance": "unverified",
+      "code_sha256": "ff71c7f30a5eb961040b84d0b110b0de2a3977bc87c1cb4bf65e115edb02a230",
+      "cookie_host": "www.mgstage.com"
+    },
+    {
+      "id": "njav",
+      "identifier_types": [
+        "normal",
+        "fc2"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "genre",
+        "magnet",
+        "plot",
+        "preview_pics",
+        "preview_video",
+        "producer",
+        "publish_date",
+        "publisher",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "IPX-177",
+      "acceptance": "unverified",
+      "code_sha256": "c5912912c0993892e92282de23848f9d4a888182bd526dd996215f0b5891954f",
+      "cookie_host": "njav.tv"
+    },
+    {
+      "id": "prestige",
+      "identifier_types": [
+        "normal"
+      ],
+      "fields": [
+        "actress",
+        "cover",
+        "duration",
+        "dvdid",
+        "genre",
+        "plot",
+        "preview_pics",
+        "producer",
+        "publish_date",
+        "serial",
+        "title",
+        "uncensored",
+        "url"
+      ],
+      "cleaning": [
+        "normalize"
+      ],
+      "extra_requests": false,
+      "probe": "ABP-647",
+      "acceptance": "unverified",
+      "code_sha256": "76015f1a52e8a7dff08c338766ff8d41e92efb106600da889be77324e1ce6831",
+      "cookie_host": "www.prestige-av.com"
+    }
+  ],
+  "resources": {
+    "actress_alias.json": "3302156f7585f77e76cc47dde032a64dfe1f0175d465792a74f3a1a96a86131a",
+    "genre_javbus.csv": "10ab3361b4555506fc18178ae7ed4fcd78003140b42560ccf0bb1c7365b900e6",
+    "genre_javdb.csv": "fe9700ffec31753e0b52fad85509eb3489b39507eb27498dbe3db6813c2ec0ab"
+  }
+}

@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net48</TargetFramework><OutputType>WinExe</OutputType><AssemblyName>OtterTrove.SourceLogin</AssemblyName><PlatformTarget>x64</PlatformTarget><LangVersion>latest</LangVersion><ApplicationManifest>../../native/source-login/app.manifest</ApplicationManifest><AutomaticUseReferenceAssemblyPackages>false</AutomaticUseReferenceAssemblyPackages></PropertyGroup>
+<ItemGroup><Compile Include="../../native/source-login/Program.cs"/><Reference Include="System.Windows.Forms"/><Reference Include="System.Drawing"/><Reference Include="System.Web.Extensions"/><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44"/></ItemGroup>
+</Project>
