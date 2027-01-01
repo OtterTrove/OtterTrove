@@ -1259,6 +1259,7 @@ export interface components {
             /** Format: int32 */
             retries: number;
             scanner?: components["schemas"]["ScanSettings"];
+            skip_source_verification?: boolean;
             source_options?: {
                 [key: string]: components["schemas"]["SourceOptions"];
             };

@@ -107,15 +107,15 @@ const compatibilityOptions = [
   {
     key: "multipart_nfo",
     platforms: ["Plex"],
-    title: "为每个分盘生成同名 NFO",
-    help: "保留影片 NFO，并为每盘写入相同内容，例如 ABC-123-CD2.nfo。",
+    title: "为每个视频文件生成同名 NFO",
+    help: "保留影片 NFO，并为每个视频文件写入相同内容，例如 ABC-123-CD2.nfo。",
     needs: "nfo",
   },
   {
     key: "multipart_poster",
     platforms: ["Plex"],
-    title: "为每个分盘复制同名海报",
-    help: "复用同一张竖版封面，例如 ABC-123-CD2.jpg。",
+    title: "为每个视频文件复制同名海报",
+    help: "复用同一张竖版封面，并按视频文件名写入，例如 ABC-123-CD2.jpg。",
     needs: "poster",
   },
   {
@@ -1026,6 +1026,22 @@ async function installUpdate() {
                       分隔；实际路径与截短结果在整理计划中核对。</small
                     ></label
                   >
+                  <div class="settings-option-list">
+                    <label class="settings-option">
+                      <span class="settings-option-copy">
+                        <strong id="skip-source-verification-label">跳过源文件校验</strong>
+                        <small id="skip-source-verification-help"
+                          >整理时使用当前源文件，不检查它是否与扫描时一致。</small
+                        >
+                      </span>
+                      <input
+                        v-model="settings.skip_source_verification"
+                        type="checkbox"
+                        aria-labelledby="skip-source-verification-label"
+                        aria-describedby="skip-source-verification-help"
+                      />
+                    </label>
+                  </div>
                   <div class="variable-picker" aria-label="插入命名变量">
                     <span class="muted small">插入到最近编辑的模板</span
                     ><button

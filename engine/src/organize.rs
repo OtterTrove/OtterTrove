@@ -683,8 +683,9 @@ pub(crate) fn output_layout(
         }
     }
     // Plan all aliases before checking collisions or reserving paths. A primary
-    // sidecar can already have the first disc's name (especially in-place).
-    if videos > 1 {
+    // sidecar can already have the first video's name (especially in-place).
+    // These options apply to every video file, including a movie without discs.
+    if videos > 0 {
         for (enabled, kind, extension) in [
             (settings.output.multipart_nfo, "nfo", "nfo"),
             (settings.output.multipart_poster, "poster", "jpg"),
@@ -876,10 +877,13 @@ async fn create_plan(
         let library = library.clone();
         let modified = file.modified.clone();
         let size = file.size as u64;
+        let skip_source_verification = settings.skip_source_verification;
         let hash = tokio::task::spawn_blocking(move || -> anyhow::Result<Option<String>> {
             source_authorized(&library, &src)?;
-            check_fingerprint(&src, size, &modified)?;
-            if defer_digest {
+            if !skip_source_verification {
+                check_fingerprint(&src, size, &modified)?;
+            }
+            if defer_digest || skip_source_verification {
                 Ok(None)
             } else {
                 Ok(Some(digest(&src)?))
@@ -930,7 +934,9 @@ async fn create_plan(
         .await??,
     );
     let required_bytes = operations.iter().map(|op| op.size).sum();
-    let native_move_evidence: BTreeMap<usize, Identity> = if defer_digest && settings.mode == "move"
+    let native_move_evidence: BTreeMap<usize, Identity> = if defer_digest
+        && settings.mode == "move"
+        && !settings.skip_source_verification
     {
         operations
             .iter()
@@ -1030,16 +1036,20 @@ pub async fn validate(app: &App, plan: &Plan, require_source: bool) -> anyhow::R
     );
     ensure!(plan.conflicts.is_empty(), "计划存在冲突");
     let library = db::library(&app.db, &media.library_id).await?;
+    let skip_source_verification =
+        require_source && snapshot(&app.db, plan).await?.skip_source_verification;
     if require_source {
         for input in &plan.inputs {
             let source = PathBuf::from(&input.path);
             source_authorized(&library, &source)?;
-            check_fingerprint(&source, input.size, &input.modified)?;
-            if let Some(expected) = &input.digest {
-                ensure!(
-                    tokio::task::spawn_blocking(move || digest(&source)).await?? == *expected,
-                    "原地整理输入内容已变化"
-                );
+            if !skip_source_verification {
+                check_fingerprint(&source, input.size, &input.modified)?;
+                if let Some(expected) = &input.digest {
+                    ensure!(
+                        tokio::task::spawn_blocking(move || digest(&source)).await?? == *expected,
+                        "原地整理输入内容已变化"
+                    );
+                }
             }
         }
     }
@@ -1047,7 +1057,7 @@ pub async fn validate(app: &App, plan: &Plan, require_source: bool) -> anyhow::R
         target_authorized(&library, plan, Path::new(&op.target))?;
         if let Some(source) = &op.source {
             source_authorized(&library, Path::new(source))?;
-            if require_source {
+            if require_source && !skip_source_verification {
                 let source = PathBuf::from(source);
                 check_fingerprint(
                     &source,
@@ -1238,7 +1248,17 @@ async fn abandon_plan(app: &App, id: &str, job: Option<&Job>) -> anyhow::Result<
         let media = db::media(&app.db, &plan.media_id).await?;
         let library = db::library(&app.db, &media.library_id).await?;
         let local = !app.external.restricted();
-        discard_prepared(app, job, &plan, &library, local, rows).await?;
+        let skip_source_verification = snapshot(&app.db, &plan).await?.skip_source_verification;
+        discard_prepared(
+            app,
+            job,
+            &plan,
+            &library,
+            local,
+            skip_source_verification,
+            rows,
+        )
+        .await?;
     }
     let mut tx = app.db.begin_with("BEGIN IMMEDIATE").await?;
     sqlx::query("UPDATE jobs SET status='cancelled',cancel_requested=1,updated_at=unixepoch() WHERE kind='organize' AND json_extract(payload,'$.plan_id')=? AND status IN ('queued','running','needs_attention')")
@@ -1271,6 +1291,7 @@ async fn discard_prepared(
     plan: &Plan,
     library: &Library,
     local: bool,
+    skip_source_verification: bool,
     rows: Vec<StagingEntry>,
 ) -> anyhow::Result<()> {
     let mut verified = Vec::new();
@@ -1294,7 +1315,15 @@ async fn discard_prepared(
         let library = library.clone();
         let identity = row.native_move.as_ref().map(|e| e.0);
         let work = move |counter: Option<Arc<AtomicU64>>| -> anyhow::Result<_> {
-            verify_staging(&plan, &library, local, index, &row, counter.as_deref())
+            verify_staging(
+                &plan,
+                &library,
+                local,
+                skip_source_verification,
+                index,
+                &row,
+                counter.as_deref(),
+            )
         };
         let verified_file = match job {
             Some(job) => {
@@ -1349,6 +1378,7 @@ fn verify_staging(
     plan: &Plan,
     library: &Library,
     local: bool,
+    skip_source_verification: bool,
     index: usize,
     row: &StagingEntry,
     counter: Option<&AtomicU64>,
@@ -1392,15 +1422,17 @@ fn verify_staging(
     if let Some(source) = &op.source {
         let source = Path::new(source);
         source_authorized(library, source)?;
-        check_fingerprint(
-            source,
-            op.size,
-            op.modified.as_deref().context("缺少源文件快照")?,
-        )?;
-        ensure!(
-            digest_with_progress(source, update)? == expected,
-            "源文件已变化，请继续原任务"
-        );
+        if !skip_source_verification {
+            check_fingerprint(
+                source,
+                op.size,
+                op.modified.as_deref().context("缺少源文件快照")?,
+            )?;
+            ensure!(
+                digest_with_progress(source, update)? == expected,
+                "源文件已变化，请继续原任务"
+            );
+        }
     }
     Ok(Some((stage, meta.len(), modified_time(&meta)?)))
 }
@@ -1798,6 +1830,7 @@ pub async fn execute(
     let library = validate(app, &plan, has_operations == 0).await?;
     let frozen = snapshot(&app.db, &plan).await?;
     let freeze_digests = has_operations == 0
+        && !frozen.skip_source_verification
         && (plan.inputs.iter().any(|input| input.digest.is_none())
             || plan
                 .operations
@@ -2031,10 +2064,12 @@ async fn execute_inner(
         let hash = if let Some(source) = &op.source {
             let source = PathBuf::from(source);
             source_authorized(library, &source)?;
-            ensure!(
-                modified(&source)? == *op.modified.as_ref().context("缺少快照")?,
-                "源文件已变化"
-            );
+            if !settings.skip_source_verification {
+                ensure!(
+                    modified(&source)? == *op.modified.as_ref().context("缺少快照")?,
+                    "源文件已变化"
+                );
+            }
             let stage = stage.clone();
             let expected = op.digest.clone();
             let mode = plan.mode.clone();
@@ -2067,7 +2102,12 @@ async fn execute_inner(
             })
             .await?;
             let hash = progress.verify(app, job, stage).await?;
-            ensure!(Some(hash.clone()) == expected, "复制校验失败，保留源文件");
+            if let Some(expected) = expected {
+                ensure!(
+                    Some(hash.clone()) == Some(expected),
+                    "复制校验失败，保留源文件"
+                );
+            }
             hash
         } else if let Some(content) = &op.content {
             progress.report(app, job, None).await;
@@ -2257,6 +2297,7 @@ async fn execute_inner(
                 let target = PathBuf::from(&op.target);
                 let expected = op.digest.clone();
                 let src = source.clone();
+                let skip_source_verification = settings.skip_source_verification;
                 progress
                     .read(app, job, move |bytes| {
                         let hash = digest_with_progress(&src, |n| {
@@ -2266,7 +2307,8 @@ async fn execute_inner(
                             bytes.fetch_add(n, Ordering::Relaxed);
                         })?;
                         ensure!(
-                            Some(&hash) == expected.as_ref() && hash == target_hash,
+                            hash == target_hash
+                                && (skip_source_verification || Some(&hash) == expected.as_ref()),
                             "删除源文件前核对失败"
                         );
                         Ok(())

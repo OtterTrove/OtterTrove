@@ -280,10 +280,18 @@ async fn http_full_workflow_and_settings() {
     let mut settings = request(get("organization-settings"), 200).await;
     assert!(settings.get("proxy").is_none() && settings.get("translation").is_none());
     settings["mode"] = json!("move");
+    settings["skip_source_verification"] = json!(true);
     settings["output_rules"] = json!([{"name":"Test","mode":"any","conditions":[{"field":"year","value":"2020"}],"enabled":true,"media_library_id":f.library.id}]);
     request(put("organization-settings").json(&settings), 200).await;
     request(put("organization-settings").json(&settings), 409).await;
     assert_eq!(db::settings(&f.app.db).await.unwrap().1.mode, "move");
+    assert!(
+        db::settings(&f.app.db)
+            .await
+            .unwrap()
+            .1
+            .skip_source_verification
+    );
     let identified = request(
         post("identify").json(&json!({"filenames":["ABC-123.mp4"]})),
         200,

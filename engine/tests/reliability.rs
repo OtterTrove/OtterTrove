@@ -179,6 +179,68 @@ for line in sys.stdin:
         f.app.worker.close().await;
     }
 }
+
+#[tokio::test]
+async fn video_sidecar_options_apply_to_a_single_video() {
+    let f = Fixture::new("copy").await;
+    sqlx::query("DELETE FROM files WHERE path LIKE '%CD2.mkv' OR kind='subtitle'")
+        .execute(&f.app.db)
+        .await
+        .unwrap();
+    sqlx::query("UPDATE media SET metadata=? WHERE id=?")
+        .bind(
+            json!({
+                "title": "A & B",
+                "actress": ["Example"],
+                "cover": "https://example.invalid/cover.jpg"
+            })
+            .to_string(),
+        )
+        .bind(&f.media)
+        .execute(&f.app.db)
+        .await
+        .unwrap();
+    let (_, mut settings) = db::settings(&f.app.db).await.unwrap();
+    settings.poster = true;
+    settings.output.art_required = true;
+    settings.output.multipart_nfo = true;
+    settings.output.multipart_poster = true;
+    sqlx::query("UPDATE settings SET value=?")
+        .bind(serde_json::to_string(&settings).unwrap())
+        .execute(&f.app.db)
+        .await
+        .unwrap();
+
+    let plan = organize::create(&f.app, &f.media).await.unwrap();
+    let video = plan
+        .operations
+        .iter()
+        .find(|operation| operation.kind == "media")
+        .unwrap();
+    let video_path = Path::new(&video.target);
+    assert_eq!(
+        plan.operations
+            .iter()
+            .filter(|operation| operation.kind == "nfo")
+            .count(),
+        2
+    );
+    assert!(plan.operations.iter().any(|operation| {
+        operation.kind == "nfo" && Path::new(&operation.target) == video_path.with_extension("nfo")
+    }));
+    assert_eq!(
+        plan.operations
+            .iter()
+            .filter(|operation| operation.kind == "poster_copy")
+            .count(),
+        1
+    );
+    assert!(plan.operations.iter().any(|operation| {
+        operation.kind == "poster_copy"
+            && Path::new(&operation.target) == video_path.with_extension("jpg")
+    }));
+}
+
 #[tokio::test]
 async fn media_server_options_control_plan_files_and_nfo() {
     let f = Fixture::new("copy").await;
@@ -1810,6 +1872,36 @@ async fn deferred_digest_plan_rejects_source_modified_after_approval() {
 }
 
 #[tokio::test]
+async fn skip_source_verification_allows_changed_source() {
+    let f = Fixture::new("copy").await;
+    let (_, mut settings) = db::settings(&f.app.db).await.unwrap();
+    settings.skip_source_verification = true;
+    sqlx::query("UPDATE settings SET value=?")
+        .bind(serde_json::to_string(&settings).unwrap())
+        .execute(&f.app.db)
+        .await
+        .unwrap();
+
+    let draft = organize::create(&f.app, &f.media).await.unwrap();
+    assert!(
+        draft
+            .operations
+            .iter()
+            .filter(|operation| operation.source.is_some())
+            .all(|operation| operation.digest.is_none())
+    );
+    let (plan, job, settings) = f.submit_plan(draft).await;
+    let source = Path::new(plan.operations[0].source.as_deref().unwrap());
+    fs::write(source, b"changed after plan").unwrap();
+
+    organize::execute(&f.app, &job, &plan.id, &settings)
+        .await
+        .unwrap();
+    let target = Path::new(&plan.operations[0].target);
+    assert_eq!(fs::read(target).unwrap(), b"changed after plan");
+}
+
+#[tokio::test]
 async fn one_engine_per_directory_and_wal_backup() {
     let f = Fixture::new("copy").await;
     assert!(db::open(&f.app.data).await.is_err());
@@ -2642,6 +2734,7 @@ async fn fresh_install_uses_its_own_database_and_initializes_defaults() {
     );
     let (revision, settings) = db::settings(&pool).await.unwrap();
     assert_eq!(revision, 1);
+    assert!(!settings.skip_source_verification);
     settings.validate().unwrap();
     assert!(
         !settings.suffix.keep && settings.suffix.write_nfo && settings.suffix.rules.len() == 12

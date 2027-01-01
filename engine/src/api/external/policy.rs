@@ -123,6 +123,7 @@ pub struct Organization {
     fanart: bool,
     extra_fanart: bool,
     ai_crop: bool,
+    skip_source_verification: bool,
     output: OutputSettings,
     suffix: crate::suffix::SuffixSettings,
     sources: Vec<String>,
@@ -140,6 +141,7 @@ fn project(body: VersionedSettings, libs: &[MediaLibrary]) -> Organization {
         fanart: settings.fanart,
         extra_fanart: settings.extra_fanart,
         ai_crop: settings.ai_crop,
+        skip_source_verification: settings.skip_source_verification,
         output: settings.output,
         suffix: settings.suffix,
         sources: settings.sources,
@@ -231,6 +233,7 @@ pub async fn update(
     settings.fanart = input.fanart;
     settings.extra_fanart = input.extra_fanart;
     settings.ai_crop = input.ai_crop;
+    settings.skip_source_verification = input.skip_source_verification;
     settings.output = input.output;
     settings.suffix = input.suffix;
     settings.sources = input.sources;

@@ -3821,6 +3821,9 @@
           "scanner": {
             "$ref": "#/components/schemas/ScanSettings"
           },
+          "skip_source_verification": {
+            "type": "boolean"
+          },
           "source_options": {
             "type": "object",
             "additionalProperties": {

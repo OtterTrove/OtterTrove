@@ -123,7 +123,7 @@ HTTP 错误形如 `{"error":{"code":409,"message":"设置已变化，请重新�
 ### 审阅和规则
 
 1. 从媒体详情中读取 `media.revision` 和 `sources`。修订时发送 `{"revision":3,"fields":{"title":"新标题"},"unlock":["genre"]}`。字段设为 null 表示清空，unlock 取消锁定。可选 `identifier` 修正番号。不能注入网络资源 URL。模拟刮削用与识别相同的 `filenames` 数组，返回聚合的 `events`，不落盘。
-2. 先读取完整的 `/organization-settings`，修改需要的字段，再带原 `revision` 整体 PUT。可修改命名、`copy`、`move`、`hardlink`、`metadata_only` 模式、输出、后缀、媒体服务器兼容、分流和来源优先级。规则会持久生效。发生 409 时重新读取并合并修改。工作台已有草稿会保留供核对。配置变更使旧的未执行计划失效，单独改接入设置或密钥不影响计划。
+2. 先读取完整的 `/organization-settings`，修改需要的字段，再带原 `revision` 整体 PUT。可修改命名、`copy`、`move`、`hardlink`、`metadata_only` 模式、源文件校验、输出、后缀、媒体服务器兼容、分流和来源优先级。规则会持久生效。发生 409 时重新读取并合并修改。工作台已有草稿会保留供核对。配置变更使旧的未执行计划失效，单独改接入设置或密钥不影响计划。
 3. `output_rules` 目标只接受已登记的 `media_library_id`。值为 null 的规则属于工作台，须原样保留位置及内容。命中库外目标时在工作台处理。原地整理限定在工作目录内。生成、确认、提交和重试均检查目录权限。执行前核对计划的 `mode`、`operations`、`conflicts`、`warnings` 和 `required_bytes`。有冲突时先解决冲突并重新生成。确认只预留路径，提交 organize 任务才会写入文件。
 4. 外部接口不提供目录增删、任意文件读写、视频下载、密码或密钥管理、来源凭据、代理设置、数据库恢复、关机或原生窗口操作。
 

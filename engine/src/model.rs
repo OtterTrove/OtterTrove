@@ -26,6 +26,8 @@ pub struct Settings {
     pub ai_crop: bool,
     pub translation: Option<Translation>,
     #[serde(default)]
+    pub skip_source_verification: bool,
+    #[serde(default)]
     pub scanner: ScanSettings,
     #[serde(default)]
     pub suffix: crate::suffix::SuffixSettings,

@@ -39,7 +39,7 @@ export const sectionKeywords: Record<string, string> = {
   libraries: "添加媒体库与默认输出目录",
   scanner: "文件大小、扩展名与忽略规则",
   suffix: "版本、标签与类别",
-  output: "命名模板、移动、复制与硬链接",
+  output: "命名模板、移动、复制、硬链接与源文件校验",
   "nfo-mappings": "类别、标签、替换和移除",
   "output-rules": "媒体库分配与规则优先级",
   compatibility: "Plex、Jellyfin、Emby、Kodi、NFO 与剧照",

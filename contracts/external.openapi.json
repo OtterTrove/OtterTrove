@@ -1070,6 +1070,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "skip_source_verification": {
+            "type": "boolean"
+          },
           "source_orders": {
             "$ref": "#/components/schemas/SourceOrders"
           },
@@ -1092,6 +1095,7 @@
           "fanart",
           "extra_fanart",
           "ai_crop",
+          "skip_source_verification",
           "output",
           "suffix",
           "sources",

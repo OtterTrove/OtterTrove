@@ -108,6 +108,9 @@ pub async fn reconcile_restored(db: &SqlitePool) -> anyhow::Result<usize> {
     let mut discrepancies = 0;
     for id in ids {
         let plan = crate::organize::load(db, &id).await?;
+        let skip_source_verification = crate::organize::snapshot(db, &plan)
+            .await?
+            .skip_source_verification;
         let mut checks = Vec::new();
         for (index, op) in plan.operations.iter().enumerate() {
             let row =
@@ -164,17 +167,19 @@ pub async fn reconcile_restored(db: &SqlitePool) -> anyhow::Result<usize> {
                     if let Some(identity) = native_move {
                         return identity.0.verify(&operation, &source);
                     }
-                    if source_expected.is_none() && row.is_none() {
-                        return crate::organize::check_fingerprint(
-                            &source,
-                            source_size,
-                            source_modified.as_deref().context("缺少源文件快照")?,
+                    if !skip_source_verification {
+                        if source_expected.is_none() && row.is_none() {
+                            return crate::organize::check_fingerprint(
+                                &source,
+                                source_size,
+                                source_modified.as_deref().context("缺少源文件快照")?,
+                            );
+                        }
+                        anyhow::ensure!(
+                            Some(crate::organize::digest(&source)?) == source_expected,
+                            "源文件内容与计划快照不符"
                         );
                     }
-                    anyhow::ensure!(
-                        Some(crate::organize::digest(&source)?) == source_expected,
-                        "源文件内容与计划快照不符"
-                    );
                 }
                 Ok(())
             })
